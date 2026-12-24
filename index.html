@@ -219,6 +219,7 @@ img{display:block;max-width:100%;height:auto}
 .pg-cta h2{color:var(--paper-0);font-size:clamp(27px,3.6vw,39px);line-height:1.1;letter-spacing:-.025em}
 .pg-cta p{font-size:var(--size-lg);line-height:1.5;color:var(--lousa-100);max-width:46ch;margin-top:14px}
 .pg-cta__side{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}
+.pg-cta__encerradas{font-family:var(--font-display);font-weight:var(--weight-semibold);font-size:var(--size-xl);line-height:1.2;letter-spacing:var(--track-snug)}
 .pg-cta__note{font-size:var(--size-sm);color:var(--lousa-100);max-width:34ch}
 
 .pg-footer{background:var(--ink-1);color:var(--paper-0);padding:var(--space-10) var(--space-8) var(--space-8)}
@@ -230,18 +231,14 @@ img{display:block;max-width:100%;height:auto}
 .pg-footer a:hover{color:var(--ocre-300)}
 .pg-footer__base{max-width:var(--container);margin:var(--space-9) auto 0;padding-top:var(--space-6);border-top:var(--border-hairline) solid var(--ink-2);font-size:var(--size-xs);color:var(--ink-4);display:flex;justify-content:space-between;gap:var(--space-5);flex-wrap:wrap}
 
-/* Recado que abre junto com a página: um card com o traço e a sombra
-   desenhada do design system, sobre um véu escuro. */
-.pg-recado{width:min(520px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;background:var(--surface-card);color:var(--text-body);border:var(--border-heavy) solid var(--line-strong);border-radius:var(--radius-card);box-shadow:6px 6px 0 0 var(--ink-1)}
-.pg-recado::backdrop{background:rgba(20,19,14,.55)}
-.pg-recado[open]{animation:pg-recado-in var(--dur-base) var(--ease-out)}
-@keyframes pg-recado-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.pg-recado__in{position:relative;display:flex;flex-direction:column;gap:var(--space-5);padding:var(--space-8)}
-.pg-recado__fechar{position:absolute;top:var(--space-4);right:var(--space-4);display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;background:transparent;color:var(--ink-3);border:0;border-radius:var(--radius-pill);cursor:pointer;transition:var(--transition-ui)}
-.pg-recado__fechar:hover{color:var(--ink-1);background:var(--paper-2)}
-.pg-recado__tit{font-size:clamp(24px,5vw,var(--size-2xl));line-height:1.1;letter-spacing:-.025em;padding-right:var(--space-8)}
-.pg-recado__txt{font:var(--text-base);color:var(--text-muted)}
-.pg-recado__ok{align-self:center;font-size:var(--size-md);padding:12px 26px;margin-top:var(--space-2)}
+/* Vídeo de boas-vindas no hero. A capa é uma imagem local com link para o
+   YouTube; no clique, o script a troca pelo player. */
+.pg-video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--paper-1);border:var(--border-ink) solid var(--line-strong);border-radius:var(--radius-card);box-shadow:var(--shadow-ink)}
+.pg-video__capa{display:block;width:100%;height:100%}
+.pg-video__capa:focus-visible{outline-offset:-6px}
+.pg-video img,.pg-video iframe{display:block;width:100%;height:100%;border:0}
+.pg-video__play{position:absolute;left:5%;bottom:9%;font-size:var(--size-md);padding:10px 20px}
+.pg-video__capa:hover .pg-video__play{box-shadow:var(--shadow-ink);transform:translate(-1px,-1px)}
 
 /* ---------- Responsivo ---------- */
 @media (max-width:980px){
@@ -289,8 +286,7 @@ img{display:block;max-width:100%;height:auto}
   .pg-est__tit--lab{font-size:18px}
   .pg-est__txt{font-size:16px}
   .pg-footer__in{flex-direction:column;gap:var(--space-8)}
-  .pg-recado__in{padding:var(--space-7) var(--space-6)}
-  .pg-recado__ok{align-self:stretch}
+  .pg-video__play{font-size:var(--size-sm);padding:7px 15px}
 }
 </style>
 </head>
@@ -314,19 +310,8 @@ img{display:block;max-width:100%;height:auto}
 <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
 <symbol id="i-messages" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
 <symbol id="i-file-check" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3 20 12 6 21Z"/></symbol>
 </defs></svg>
-
-<!-- ============ Recado (abre ao carregar a página) ============ -->
-<dialog class="pg-recado" id="recado" aria-labelledby="recado-tit">
-  <div class="pg-recado__in">
-    <button class="pg-recado__fechar" type="button" data-fechar aria-label="Fechar recado"><svg class="ico"><use href="#i-x"/></svg></button>
-    <span class="iap-badge iap-badge--warning" style="align-self:flex-start"><svg class="ico ico--sm"><use href="#i-calendar"/></svg>Recado</span>
-    <h2 class="pg-recado__tit" id="recado-tit">O curso inicia nesta segunda-feira, 28/09</h2>
-    <p class="pg-recado__txt">Enviamos para o seu <strong>e-mail institucional</strong> (@educa.pindamonhangaba.sp.gov.br) um link para o grupo de recados do curso no WhatsApp, e por lá você também receberá o acesso ao Google Sala de Aula, onde estão as atividades do curso.</p>
-    <button class="iap-btn iap-btn--ink pg-recado__ok" type="button" data-fechar>Entendi</button>
-  </div>
-</dialog>
 
 <header class="pg-header">
   <div class="pg-wrap pg-header__in">
@@ -362,7 +347,12 @@ img{display:block;max-width:100%;height:auto}
         <span class="iap-tag">Gestão Escolar</span>
       </div>
     </div>
-    <img class="pg-hero__img" src="assets/ilustracoes/professora-no-laptop.webp" width="1000" height="571" alt="Professora trabalhando no laptop" fetchpriority="high">
+    <div class="pg-hero__img pg-video" id="video-boas-vindas">
+      <a class="pg-video__capa" href="https://www.youtube.com/watch?v=fEk5loGvWwI" target="_blank" rel="noopener" aria-label="Assistir ao vídeo de boas-vindas do curso">
+        <img src="assets/capturas/video-boas-vindas.webp" width="1280" height="720" alt="" fetchpriority="high">
+        <span class="iap-btn iap-btn--ink pg-video__play"><svg class="ico ico--sm"><use href="#i-play"/></svg>Assistir ao vídeo</span>
+      </a>
+    </div>
   </section>
 
   <!-- ============ Números ============ -->
@@ -623,31 +613,36 @@ img{display:block;max-width:100%;height:auto}
 </footer>
 
 <script>
-// Estado do curso. true = curso iniciado: o recado abre ao carregar a
-// página e o botão de inscrição vira "Inscrições encerradas", que reabre
-// o recado. false = botão "Quero participar" normal, sem recado.
+// Estado do curso. true = curso iniciado: o botão de inscrição vira o aviso
+// "Inscrições encerradas", sem link. false = botão "Quero participar" normal.
 var CURSO_INICIADO=true;
 
 (function(){
-  var d=document.getElementById('recado');
   var btn=document.getElementById('btn-inscricao');
-  if(!CURSO_INICIADO||!d||typeof d.showModal!=='function')return;
+  if(!CURSO_INICIADO||!btn)return;
+  var aviso=document.createElement('strong');
+  aviso.className='pg-cta__encerradas';
+  aviso.textContent='Inscrições encerradas';
+  btn.replaceWith(aviso);
+})();
 
-  btn.textContent='Inscrições encerradas';
-  btn.removeAttribute('onclick');
-  btn.removeAttribute('target');
-  btn.setAttribute('href','#recado');
-  btn.addEventListener('click',function(e){
+// Vídeo de boas-vindas: o player do YouTube só é carregado no clique.
+// Sem JavaScript, ou com Ctrl/Cmd + clique, a capa abre o vídeo no YouTube.
+(function(){
+  var caixa=document.getElementById('video-boas-vindas');
+  caixa.querySelector('a').addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
     e.preventDefault();
-    gtag('event','clique_inscricoes_encerradas');
-    d.showModal();
+    gtag('event','clique_video_boas_vindas');
+    var f=document.createElement('iframe');
+    f.title='Boas-vindas | Inteligência Artificial para Educadores';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; web-share';
+    f.allowFullscreen=true;
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.src='https://www.youtube-nocookie.com/embed/fEk5loGvWwI?autoplay=1&rel=0&playsinline=1';
+    caixa.replaceChildren(f);
+    f.focus();
   });
-
-  // Fecha pelo botão, pelo Esc (nativo do <dialog>) ou clicando no véu.
-  d.addEventListener('click',function(e){
-    if(e.target===d||e.target.closest('[data-fechar]'))d.close();
-  });
-  d.showModal();
 })();
 </script>
 
